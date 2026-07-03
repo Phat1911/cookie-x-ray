@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie X-Ray</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <img src="icons/icon-48.png" alt="Cookie X-Ray Logo" class="logo-img" id="logo-img">
+        <h1>Cookie X-Ray</h1>
+      </div>
+      <div class="domain" id="current-domain">Loading...</div>
+    </header>
+
+    <!-- Score Dashboard -->
+    <section class="score-section">
+      <div class="score-ring" id="score-ring">
+        <svg viewBox="0 0 36 36" class="circular-chart">
+          <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          <path class="circle" id="score-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          <text x="18" y="20.35" class="percentage" id="score-text">0</text>
+        </svg>
+      </div>
+      <div class="score-details">
+        <h2 id="score-label">Calculating...</h2>
+        <p class="score-subtitle">Privacy Score</p>
+      </div>
+    </section>
+
+    <!-- Overview Stats -->
+    <section class="stats-section">
+      <div class="stat-box">
+        <span class="stat-value" id="stat-total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-box safe">
+        <span class="stat-value" id="stat-first">0</span>
+        <span class="stat-label">1st Party</span>
+      </div>
+      <div class="stat-box risky">
+        <span class="stat-value" id="stat-third">0</span>
+        <span class="stat-label">3rd Party</span>
+      </div>
+      <div class="stat-box tracker">
+        <span class="stat-value" id="stat-trackers">0</span>
+        <span class="stat-label">Trackers</span>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="btn-copy-report" class="btn btn-secondary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        Copy Report
+      </button>
+      <button id="btn-delete-all" class="btn btn-danger">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+        Delete 3rd-Party
+      </button>
+    </div>
+
+    <!-- Penalty Breakdown -->
+    <section class="list-section" id="penalty-section">
+      <h3>📉 Score Penalties</h3>
+      <div id="penalty-list" class="cookie-list">
+      </div>
+    </section>
+
+    <!-- Tracker List -->
+    <section class="list-section">
+      <h3>🔴 Known Trackers</h3>
+      <div id="tracker-list" class="cookie-list">
+        <div class="empty-state">No known trackers found. Awesome!</div>
+      </div>
+    </section>
+
+    <!-- Unknown 3rd Party List -->
+    <section class="list-section">
+      <h3>🟡 Other 3rd-Party Cookies</h3>
+      <div id="third-party-list" class="cookie-list">
+        <div class="empty-state">No other 3rd-party cookies.</div>
+      </div>
+    </section>
+    
+    <!-- 1st Party List -->
+    <section class="list-section">
+      <h3>🟢 1st-Party Cookies</h3>
+      <div id="first-party-list" class="cookie-list collapsed">
+        <div class="empty-state">No cookies found.</div>
+      </div>
+    </section>
+
+  </div>
+  <!-- Use module to support imports -->
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
